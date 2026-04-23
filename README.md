@@ -25,6 +25,55 @@ npm install
 cd ..
 ```
 
+### MongoDB Setup
+
+#### Option 1: Local MongoDB Installation
+
+**Windows:**
+1. Download MongoDB Community Server from https://www.mongodb.com/try/download/community
+2. Run the installer and follow the setup wizard
+3. MongoDB will run as a Windows service (default port: 27017)
+4. Verify: MongoDB should be running in the background
+
+**macOS:**
+```bash
+brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb-community
+```
+
+**Linux (Ubuntu/Debian):**
+```bash
+sudo apt-get install -y mongodb
+sudo systemctl start mongodb
+```
+
+#### Option 2: MongoDB Compass (GUI)
+
+1. **Download:** https://www.mongodb.com/products/compass
+2. **Install:** Run the installer for your OS
+3. **Launch Compass**
+4. **Connect to Local Database:**
+   - URI: `mongodb://127.0.0.1:27017`
+   - Click "Connect"
+5. **Verify Database:**
+   - After seeding, you should see `waygood-evaluation` database
+   - Collections: Students, Universities, Programs, Applications
+
+**Using Compass for Database Operations:**
+- Browse collections and documents
+- Create indexes
+- Run aggregations
+- Monitor database performance
+- Manage user authentication
+
+#### Option 3: MongoDB Atlas (Cloud)
+
+1. Create account at https://www.mongodb.com/cloud/atlas
+2. Create a cluster
+3. Get connection string: `mongodb+srv://username:password@cluster.mongodb.net/waygood-evaluation`
+4. Update `.env` with your connection string
+
 ### Environment Variables
 
 Create `.env` in the `backend` directory:
@@ -37,12 +86,28 @@ JWT_EXPIRES_IN=1d
 CACHE_TTL_SECONDS=300
 ```
 
-### Database Setup
+**Note:** Change `MONGODB_URI` if using MongoDB Atlas or a different local port.
+
+### Database Seeding
+
+Initialize the database with sample data:
 
 ```bash
 cd backend
 npm run seed
 ```
+
+This script creates:
+- Test users (students and counselors)
+- Sample universities from multiple countries
+- Study programs with varying tuition fees
+- Initial application records
+
+**View seeded data in MongoDB Compass:**
+1. Open MongoDB Compass
+2. Connect to `mongodb://127.0.0.1:27017`
+3. Select `waygood-evaluation` database
+4. Browse collections: Students, Universities, Programs, Applications
 
 ### Running the Application
 
