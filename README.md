@@ -81,7 +81,7 @@ Create `.env` in the `backend` directory:
 ```env
 PORT=4000
 MONGODB_URI=mongodb://127.0.0.1:27017/waygood-evaluation
-JWT_SECRET=your-secret-key
+JWT_SECRET=bXlTdXBlclNlY3JldEtleTEyMzQ1Njc4OTBhYmNkZWY=
 JWT_EXPIRES_IN=1d
 CACHE_TTL_SECONDS=300
 ```
